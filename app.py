@@ -41,7 +41,8 @@ class Handler(BaseHTTPRequestHandler):
             port = self.server.server_port
             hosts = {f'127.0.0.1:{port}', f'localhost:{port}'} | getattr(self.server, 'public_hosts', set())
             origin = self.headers.get('Origin')
-            if self.headers.get('Host') not in hosts or (origin and origin not in {f'http://{host}' for host in hosts}):
+            host = self.headers.get('Host')
+            if host not in hosts or (origin and origin not in (f'http://{host}', f'https://{host}')):
                 raise ValueError('请在本机浏览器打开本程序。')
             size = int(self.headers.get('Content-Length', '0'))
             if self.headers.get_content_type() != media or not 0 < size <= 1_000_000:
