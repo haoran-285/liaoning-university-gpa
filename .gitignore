@@ -5,3 +5,10 @@ __pycache__/
 .env.*
 *.pem
 *.key
+*.env
+*.sqlite*
+*.jpg
+*.jpeg
+*.png
+*.pdf
+*.pem.*
